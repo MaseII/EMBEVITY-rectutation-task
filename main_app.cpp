@@ -251,14 +251,21 @@ struct Config {
 };
 Config parseArguments(int argc, char* argv[]) {
     Config cfg;
-    if (argc > 1) cfg.threshold = std::stof(argv[1]);
+    if (argc > 1) cfg.threshold = abs(std::stof(argv[1]));
     if (argc > 2) cfg.duration = std::stoi(argv[2]);
     if (argc > 3) cfg.period = std::stoi(argv[3]);
     return cfg;
 }
 
 int main(int argc, char* argv[]) {
- 
+    if (argc > 2 && std::stoi(argv[2])<= 0){
+        std::cout << "[APP] duration must be greater than 0" << std::endl;
+        return -1;
+    }
+    if (argc > 3 && std::stoi(argv[3])< 20){
+        std::cout << "[APP] mesurment period must be grater or equal to 20" << std::endl;
+        return -1;
+    }
     Config cfg = parseArguments(argc, argv);
     std::cout << "[APP] Configuration -> Threshold: " << cfg.threshold 
               << " hPa, Duration: " << cfg.duration << " samples." << std::endl;
